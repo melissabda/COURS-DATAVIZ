@@ -93,7 +93,6 @@ Le tableau de bord prend en compte les règles 17 à 25 du support [GoldenViz �
 | 25 – Référence zéro pour les valeurs divergentes | Une ligne de référence à zéro est affichée sur les graphiques de variation. |
 
 
-
 ## 8. Limites de l'analyse
 
 - Le nombre de musées renseignant leurs données varie selon les années.
@@ -102,5 +101,4 @@ Le tableau de bord prend en compte les règles 17 à 25 du support [GoldenViz �
 - Les résultats régionaux peuvent être sensibles à la présence d'un établissement très fréquenté.
 - Le jeu de données ne permet pas, à lui seul, d'expliquer les causes des évolutions observées.
 
-
-ication, le CSV contient les données utilisées, `PARTIE1_regles_17_a_25.md` présente l'étude des règles 17 à 25 et `README.md` documente le projet et son utilisation.
+ication, le CSV contient les données utilisées, `PARTIE1_regles_17_a_25.md` présente l'étude des règles 17 à 25 et `README.md` documente le projet et son utilisat
