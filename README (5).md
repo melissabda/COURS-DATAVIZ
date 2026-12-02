@@ -92,7 +92,7 @@ Le tableau de bord prend en compte les règles 17 à 25 du support [GoldenViz �
 | 24 – Cohérence des couleurs catégorielles | Une couleur conserve la même signification d'un graphique à l'autre et la légende précise les catégories. |
 | 25 – Référence zéro pour les valeurs divergentes | Une ligne de référence à zéro est affichée sur les graphiques de variation. |
 
-L'étude détaillée de chaque règle est présentée dans `PARTIE1_regles_17_a_25.md`.
+
 
 ## 8. Limites de l'analyse
 
@@ -102,27 +102,5 @@ L'étude détaillée de chaque règle est présentée dans `PARTIE1_regles_17_a_
 - Les résultats régionaux peuvent être sensibles à la présence d'un établissement très fréquenté.
 - Le jeu de données ne permet pas, à lui seul, d'expliquer les causes des évolutions observées.
 
-## 9. Déploiement en ligne (bonus)
 
-Le déploiement peut être réalisé avec [shinyapps.io](https://www.shinyapps.io/). Après avoir créé un compte et configuré `rsconnect` avec les identifiants fournis par shinyapps.io, lancer :
-
-```r
-install.packages("rsconnect")
-rsconnect::deployApp()
-```
-
-Ne jamais publier le token ou le secret shinyapps.io dans le dépôt GitHub. Ces identifiants doivent rester confidentiels.
-
-Une fois le déploiement terminé, ajouter l'adresse publique de l'application en haut de ce README.
-
-## 10. Structure du dépôt
-
-```text
-projet-musees/
-├── app.R
-├── ENTREES_ET_CATEGORIES_DE_PUBLIC.csv
-├── PARTIE1_regles_17_a_25.md
-└── README.md
-```
-
-`app.R` contient le code de l'application, le CSV contient les données utilisées, `PARTIE1_regles_17_a_25.md` présente l'étude des règles 17 à 25 et `README.md` documente le projet et son utilisation.
+ication, le CSV contient les données utilisées, `PARTIE1_regles_17_a_25.md` présente l'étude des règles 17 à 25 et `README.md` documente le projet et son utilisation.
