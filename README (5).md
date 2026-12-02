@@ -1,7 +1,6 @@
 # Fréquentation des musées de France
 
-**Auteur :** À compléter  
-**Application en ligne :** À compléter après le déploiement
+
 
 Tableau de bord interactif réalisé avec **R Shiny** dans le cadre de l'exercice consacré à l'intégrité des visualisations.
 
