@@ -2,14 +2,18 @@
 # Fréquentation des musées de France — tableau de bord Shiny
 # Question : comment la fréquentation des musées a-t-elle évolué et
 # quelles différences observe-t-on entre les établissements ?
-# Lancer : shiny::runApp()   (depuis le dossier de ce fichier)
+# Dépendances à installer une fois : install.packages(c("shiny", "bslib", "dplyr", "tidyr", "ggplot2", "scales", "tibble"))
+# Lancer : shiny::runApp()   (depuis le dossier contenant app.R et le CSV)
 # =====================================================================
+# Installation des dépendances à faire une seule fois dans la console si nécessaire.
+# install.packages(c("shiny", "bslib", "dplyr", "tidyr", "ggplot2", "scales", "tibble"))
 library(shiny)
 library(bslib)
 library(dplyr)
 library(tidyr)
 library(ggplot2)
 library(scales)
+library(tibble)
 
 CSV <- "ENTREES_ET_CATEGORIES_DE_PUBLIC.csv"
 
@@ -23,9 +27,9 @@ COL_FREE <- "#F2A93B"  # ambre : entrées gratuites
 
 # ---- Taille d'un musée (même définition partout) ----
 CL <- c("Petits", "Moyens", "Grands")
-CL_DEF <- c(Petits = "moins de 10 000 entrées", Moyens = "10 000 à 100 000", Grands = "plus de 100 000")
-CL_COURT <- c(Petits = "< 10 000 entrées", Moyens = "10 000 à 100 000", Grands = "> 100 000 entrées")
-classer <- function(x) cut(x, c(0, 1e4, 1e5, Inf), right = FALSE, labels = CL)
+CL_DEF <- c(Petits = "moins de 10 000 entrées", Moyens = "10 000 à 99 999 entrées", Grands = "100 000 entrées et plus")
+CL_COURT <- c(Petits = "< 10 000 entrées", Moyens = "10 000 à 99 999", Grands = "100 000 entrées et plus")
+classer <- function(x) cut(x, breaks = c(0, 1e4, 1e5, Inf), right = FALSE, include.lowest = TRUE, labels = CL)
 
 # ---- Profil de gratuité d'un musée ----
 PROFILS <- c("Plutôt payants", "Mixtes", "Plutôt gratuits")
@@ -37,28 +41,64 @@ PROFIL_DEF <- c("Plutôt payants" = "moins d'un tiers\nd'entrées gratuites", "M
 # 1. DONNÉES
 # =====================================================================
 charger <- function(path) {
-  raw <- read.csv2(path, stringsAsFactors = FALSE, na.strings = c("", "NA"),
-                   colClasses = c(IDPatrimostat = "character", codeInseeCommune = "character"),
-                   encoding = "UTF-8")
+  if (!file.exists(path)) {
+    stop(
+      paste0("Fichier de données introuvable : ", path,
+             "\nPlace le CSV dans le même dossier que app.R, ou modifie la variable CSV."),
+      call. = FALSE
+    )
+  }
+
+  raw <- read.csv2(path, stringsAsFactors = FALSE,
+                   na.strings = c("", "NA"), encoding = "UTF-8",
+                   check.names = FALSE)
+
+  requis <- c("IDPatrimostat", "annee", "total", "payant", "gratuit",
+              "region", "ville", "nom_du_musee")
+  absentes <- setdiff(requis, names(raw))
+  if (length(absentes) > 0) {
+    stop(paste("Colonnes absentes du CSV :", paste(absentes, collapse = ", ")),
+         call. = FALSE)
+  }
+
+  raw$IDPatrimostat <- as.character(raw$IDPatrimostat)
+  raw$annee <- suppressWarnings(as.integer(raw$annee))
+  # Les colonnes de fréquentation doivent être numériques pour les calculs.
+  vers_numerique <- function(x) {
+    x <- trimws(as.character(x))
+    x <- gsub("[[:space:]]", "", x)
+    x <- sub(",", ".", x, fixed = TRUE)
+    suppressWarnings(as.numeric(x))
+  }
+  raw$total <- vers_numerique(raw$total)
+  raw$payant <- vers_numerique(raw$payant)
+  raw$gratuit <- vers_numerique(raw$gratuit)
+
   q <- list(lignes = nrow(raw), doublons = nrow(raw) - nrow(distinct(raw)))
   df <- distinct(raw)
   q$conflits <- sum(duplicated(df[c("IDPatrimostat", "annee")]))
+
   df <- df |>
-    filter(!is.na(total)) |>
-    arrange(desc(total)) |>                       # en cas de conflit : valeur la plus haute
+    filter(!is.na(IDPatrimostat), !is.na(annee), !is.na(total)) |>
+    arrange(desc(total)) |> # en cas de conflit, on conserve la valeur la plus haute
     distinct(IDPatrimostat, annee, .keep_all = TRUE) |>
     mutate(
-      annee = as.integer(annee),
-      declarant = total > 0,                      # 0 = non renseigné ou fermé, pas une vraie fréquentation nulle
-      region = ifelse(is.na(region), "Région inconnue", region),
-      ville = ifelse(is.na(ville), "ville inconnue", ville),
-      nom_du_musee = ifelse(is.na(nom_du_musee), "Musée sans nom", trimws(nom_du_musee)),
+      declarant = total > 0,
+      region = ifelse(is.na(region) | trimws(region) == "", "Région inconnue", region),
+      ville = ifelse(is.na(ville) | trimws(ville) == "", "ville inconnue", ville),
+      nom_du_musee = ifelse(is.na(nom_du_musee) | trimws(nom_du_musee) == "",
+                            "Musée sans nom", trimws(nom_du_musee)),
       ville_t = gsub("(^|[ -])([a-z])", "\\1\\U\\2", tolower(ville), perl = TRUE),
       label = paste0(nom_du_musee, " (", ville_t, ")")
     ) |>
     group_by(label) |>
-    mutate(label = if (n_distinct(IDPatrimostat) > 1) paste0(label, " · ", IDPatrimostat) else label) |>
+    mutate(label = if (n_distinct(IDPatrimostat) > 1)
+      paste0(label, " · ", IDPatrimostat) else label) |>
     ungroup()
+
+  if (nrow(df) == 0) {
+    stop("Le fichier ne contient aucune ligne exploitable après lecture.", call. = FALSE)
+  }
   q$zeros <- sum(!df$declarant)
   list(df = df, q = q)
 }
@@ -232,7 +272,9 @@ ui <- fluidPage(
 server <- function(input, output, session) {
 
   updateSelectizeInput(session, "musee", choices = LABELS, server = TRUE,
-                       selected = LABELS[grep("Louvre", LABELS)[1]])
+                       selected = if (any(grepl("Louvre", LABELS, ignore.case = TRUE))) {
+                         LABELS[grep("Louvre", LABELS, ignore.case = TRUE)[1]]
+                       } else if (length(LABELS) > 0) LABELS[1] else character(0))
 
   period <- reactive(seq(input$periode[1], input$periode[2]))
   y0 <- reactive(min(period())); y1 <- reactive(max(period()))
@@ -255,9 +297,11 @@ server <- function(input, output, session) {
 
   # Entrées de la dernière année, tous les musées qui ont déclaré
   cur_y1 <- reactive({
-    d_sel() |> filter(annee == y1()) |> group_by(IDPatrimostat, label) |>
+    x <- d_sel() |> filter(annee == y1()) |> group_by(IDPatrimostat, label) |>
       summarise(total = sum(total), payant = sum(payant, na.rm = TRUE), gratuit = sum(gratuit, na.rm = TRUE),
                 .groups = "drop") |> arrange(desc(total))
+    validate(need(nrow(x) > 0, "Aucun musée n'a déclaré d'entrées pour la dernière année dans cette sélection."))
+    x
   })
 
   # Un musée = une ligne : entrées au début, à la fin, moyenne sur la période (musées suivis)
@@ -279,7 +323,7 @@ server <- function(input, output, session) {
   pay_part <- reactive({
     d_suivi() |> group_by(annee) |>
       summarise(p = sum(payant, na.rm = TRUE), g = sum(gratuit, na.rm = TRUE), .groups = "drop") |>
-      mutate(part = g / (p + g) * 100)
+      mutate(part = ifelse((p + g) > 0, g / (p + g) * 100, NA_real_))
   })
 
   # ---------------- Bandeau : la réponse en deux phrases ----------------
@@ -315,7 +359,7 @@ server <- function(input, output, session) {
         kpi(paste0(fmt_m1(sum(cc$total)), " M"), paste0("d'entrées en ", y1(), " (tous les musées qui ont déclaré)"), COL_MAIN),
         kpi(fmt_p(evo), paste0("d'entrées entre ", y0(), " et ", y1(), " (mêmes musées)"), if (evo >= 0) COL_UP else COL_DOWN),
         kpi(fmt_p0(mean(m$diff < 0) * 100), paste0("des musées ont moins d'entrées en ", y1(), " qu'en ", y0()), COL_DOWN),
-        kpi(fmt_p0(sum(head(cc$total, 10)) / sum(cc$total) * 100), paste0("des entrées de ", y1(), " pour seulement 10 musées"), COL_FREE))
+        kpi(fmt_p0(sum(head(cc$total, 10)) / sum(cc$total) * 100), paste0("des entrées de ", y1(), " pour les 10 premiers musées au maximum"), COL_FREE))
   })
 
   # ---------------- 1 · Évolution ----------------
@@ -374,7 +418,7 @@ server <- function(input, output, session) {
     g <- t[t$classe == "Grands", ]; p <- t[t$classe == "Petits", ]
     top1 <- cc[1, ]
     txt <- paste0("en ", y1(), ", le musée le plus visité est « ", top1$label, " » (", fmt_e(top1$total), " entrées). ",
-                  "Les 10 premiers musées reçoivent ", fmt_p0(sum(head(cc$total, 10)) / sum(cc$total) * 100), " de toutes les entrées. ")
+                  paste0("Les ", min(10, nrow(cc)), " premiers musées reçoivent ", fmt_p0(sum(head(cc$total, 10)) / sum(cc$total) * 100), " de toutes les entrées. "))
     if (nrow(g) && nrow(p))
       txt <- paste0(txt, "Les ", g$musees, " grands musées sont ", fmt_p0(g$pm), " des musées mais reçoivent ", fmt_p0(g$pe),
                     " des entrées ; les ", p$musees, " petits musées sont ", fmt_p0(p$pm), " des musées et ne reçoivent que ",
@@ -578,8 +622,9 @@ server <- function(input, output, session) {
     if (b$v1 < b$v0) {
       mm <- mus_all() |> filter(region == b$region); pm <- mm[which.min(mm$diff), ]
       if (pm$diff < 0)
-        txt <- paste0(txt, "Dans cette région, un seul musée pèse lourd : « ", pm$label, " » perd ", fmt_n(abs(pm$diff)),
-                      " entrées, soit ", fmt_p0(pm$diff / (b$v1 - b$v0) * 100), " de la baisse de la région. ")
+        txt <- paste0(txt, "Dans cette région, la plus forte baisse individuelle est observée au musée « ", pm$label, " » (",
+                      fmt_n(abs(pm$diff)), " entrées). Sa contribution à la baisse nette régionale est de ",
+                      fmt_p0(pm$diff / (b$v1 - b$v0) * 100), ". ")
     }
     div(class = "lecture", tags$b("Ce qu'on voit : "),
         paste0(txt, "Le nombre de musées est écrit à côté de chaque nom : plus il est petit, moins le résultat est solide."))
@@ -643,7 +688,7 @@ server <- function(input, output, session) {
           tags$li(tags$b("Évolution : "), paste0("les entrées des ", n_suivis(), " musées suivis passent de ", fmt_m1(a), " à ",
                   fmt_m1(b), " millions (", fmt_p((b / a - 1) * 100), ") entre ", y0(), " et ", y1(),
                   ", avec un net recul pendant la crise sanitaire si 2020 fait partie de la période.")),
-          tags$li(tags$b("Des musées très inégaux : "), paste0("les 10 premiers musées reçoivent ",
+          tags$li(tags$b("Des musées très inégaux : "), paste0("les ", min(10, nrow(cc)), " premiers musées reçoivent ",
                   fmt_p0(sum(head(cc$total, 10)) / sum(cc$total) * 100), " des entrées de ", y1(), ".")),
           tags$li(tags$b("Une hausse qui n'est pas partagée : "), paste0(fmt_p0(mean(m$diff < 0) * 100),
                   " des musées suivis ont moins d'entrées en ", y1(), " qu'en ", y0(),
@@ -660,7 +705,7 @@ server <- function(input, output, session) {
         tags$li(tags$b("Musées suivis :"), " musées qui ont déclaré des entrées toutes les années de la période choisie. ",
                 "On les utilise pour comparer les années (courbe, évolutions, régions), car le nombre de musées qui déclarent change d'une année à l'autre."),
         tags$li(tags$b("Tous les musées qui ont déclaré :"), " utilisés pour les chiffres d'une seule année (classement, poids des grands musées)."),
-        tags$li(tags$b("Petits, moyens, grands :"), " moins de 10 000 entrées, de 10 000 à 100 000, plus de 100 000. ",
+        tags$li(tags$b("Petits, moyens, grands :"), " moins de 10 000 entrées, de 10 000 à 99 999, 100 000 entrées et plus. ",
                 "Dans le graphique « poids », la taille vient des entrées de la dernière année ; dans les graphiques « évolution », de la moyenne sur la période."),
         tags$li(tags$b("Plutôt payants, mixtes, plutôt gratuits :"), " selon la part d'entrées gratuites du musée sur toute la période (moins d'un tiers, entre un tiers et deux tiers, plus de deux tiers).")),
       h4("Règles d'intégrité appliquées (règles 17 à 25)"),
@@ -678,3 +723,4 @@ server <- function(input, output, session) {
 }
 
 shinyApp(ui, server)
+
