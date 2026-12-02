@@ -196,13 +196,7 @@ projet-musees/
     └── PARTIE1_regles_17_a_25.md
 ```
 
-## Déploiement en ligne (facultatif)
 
-Le déploiement peut être réalisé avec [shinyapps.io](https://www.shinyapps.io/).
-
-Le package `rsconnect` est nécessaire pour publier l'application. Son installation et la configuration du compte sont indépendantes du lancement local du tableau de bord.
-
-Ne pas publier le token ou le secret du compte shinyapps.io sur GitHub. Ces informations doivent rester privées.
 
 ## Références
 
