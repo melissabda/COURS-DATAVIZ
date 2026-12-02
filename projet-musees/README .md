@@ -81,18 +81,49 @@ Les choix de visualisation s'appuient sur les règles 17 à 25 du support [Golde
 
 ## Résultats et interprétation
 
-Les résultats chiffrés dépendent de la période et des régions sélectionnées. Ils ne sont donc pas inscrits à l'avance dans ce README afin de ne pas présenter de valeurs qui ne correspondraient pas à toutes les sélections.
+Les graphiques ne répondent pas tous à la même question. Pour interpréter correctement les résultats, il faut regarder à la fois la valeur représentée, la population de musées utilisée et la période sélectionnée.
+Évolution de la fréquentation
+La courbe annuelle permet de voir si le volume d'entrées des musées suivis augmente ou diminue au cours de la période. Une hausse indique que le total des entrées de ces mêmes établissements est plus élevé ; une baisse indique l'inverse.
 
-L'application permet notamment d'observer :
+Le graphique des variations annuelles complète la courbe : il exprime en pourcentage l'écart entre une année et la précédente. Une valeur positive correspond à une hausse, une valeur négative à une baisse et une valeur proche de zéro à une fréquentation globalement stable. Il faut distinguer une variation en pourcentage d'une variation en nombre d'entrées : une hausse de 10 % ne représente pas le même nombre de visiteurs selon le niveau de départ.
 
-- l'évolution du total des entrées des musées suivis ;
-- la concentration de la fréquentation parmi les établissements les plus visités ;
-- la proportion de musées en hausse, en baisse ou relativement stables ;
-- les différences d'évolution selon la taille des établissements ;
-- les écarts observés entre les profils de gratuité ;
-- les différences de fréquentation entre les régions.
+La période 2020-2021 doit être lue avec une attention particulière en raison de la crise sanitaire. Si une forte baisse apparaît à cette période, elle décrit une rupture dans les données de fréquentation, mais le graphique seul ne permet pas de mesurer la part exacte de chaque cause.
+Différences entre les musées
+Le classement des 15 musées montre quels établissements enregistrent le plus d'entrées pendant la dernière année sélectionnée. Il s'agit d'un classement en volume, et non d'un classement de progression : un musée très fréquenté n'est pas nécessairement celui dont la fréquentation augmente le plus.
 
-Les comparaisons doivent être interprétées en tenant compte du nombre de musées retenus. Les écarts entre les profils de gratuité constituent des associations observées dans les données et ne démontrent pas que la gratuité est la cause d'une évolution de fréquentation.
+Le graphique comparant les tailles met en regard deux proportions. La part des musées indique le poids de chaque catégorie dans le nombre d'établissements ; la part des entrées indique le poids de cette même catégorie dans la fréquentation totale. Si les grands musées représentent une faible part des établissements mais une part importante des entrées, cela signifie que la fréquentation est concentrée dans un nombre relativement limité de grands établissements. À l'inverse, une catégorie dont la part des musées est supérieure à sa part des entrées regroupe beaucoup d'établissements, mais pèse moins dans le total des entrées.
+
+Les seuils de taille sont des catégories descriptives définies dans le projet. Ils ne constituent pas une classification officielle des musées.
+Musées en hausse, en baisse ou stables
+Le graphique de répartition indique combien de musées ont connu une hausse supérieure ou égale à 20 %, une baisse inférieure ou égale à -20 %, ou une variation comprise entre ces deux seuils entre le début et la fin de la période.
+
+La catégorie « stable » ne signifie donc pas que le nombre d'entrées n'a absolument pas changé : elle regroupe les musées dont la variation reste entre -20 % et +20 %.
+
+Le graphique par taille compare ensuite l'évolution agrégée des entrées des petits, moyens et grands musées. Il faut distinguer cette évolution globale de la proportion de musées individuels en hausse ou en baisse : un groupe peut afficher une hausse totale même si certains de ses établissements perdent des entrées.
+
+Le graphique des gagnants et des perdants présente les écarts en nombre d'entrées entre les deux années retenues. Il met donc en évidence les établissements qui contribuent le plus à la hausse ou à la baisse en volume. Un grand musée peut avoir un écart important en nombre d'entrées même si sa variation en pourcentage est modérée.
+Entrées payantes et gratuites
+La courbe de la part des entrées gratuites indique quelle proportion des entrées payantes et gratuites déclarées correspond à des entrées gratuites. Une hausse de cette part signifie que les entrées gratuites représentent une fraction plus importante de la somme des entrées payantes et gratuites renseignées. Elle ne signifie pas nécessairement que le nombre total d'entrées gratuites a augmenté : la part peut aussi évoluer si les entrées payantes diminuent.
+
+Le graphique par profil compare l'évolution de fréquentation des musées classés selon leur part d'entrées gratuites sur la période. Il permet de constater si les groupes ont connu des trajectoires différentes. Cette comparaison est descriptive : elle ne démontre pas que la gratuité provoque une hausse ou une baisse de fréquentation. D'autres caractéristiques, comme la taille ou la localisation des musées, peuvent également différer entre les groupes.
+Comparaison entre les régions
+Le graphique régional compare la variation du total des entrées des musées suivis dans chaque région entre la première et la dernière année de la période. Une valeur positive correspond à une progression du total régional ; une valeur négative correspond à un recul.
+
+Le nombre de musées indiqué à côté de chaque région est essentiel pour interpréter le résultat. Une variation calculée sur un petit nombre d'établissements peut être fortement influencée par la situation d'un seul musée. Le filtre d'effectif minimal permet d'écarter les régions qui reposent sur trop peu de musées pour la comparaison souhaitée.
+
+Une région qui progresse le plus n'est pas nécessairement celle qui accueille le plus de visiteurs : le graphique compare des taux d'évolution, pas les volumes absolus de fréquentation.
+Évolution d'un musée
+La fiche individuelle permet de suivre le nombre d'entrées déclaré par un établissement au fil des années. Elle aide à repérer une tendance, une hausse, une baisse ou une rupture dans sa série.
+
+Les années signalées comme sans déclaration ne doivent pas être interprétées comme des années à zéro entrée. Elles indiquent qu'aucune donnée exploitable n'est disponible pour cet établissement dans le fichier.
+Précautions d'interprétation et limites
+- Les comparaisons temporelles reposent sur les musées ayant déclaré des entrées chaque année de la période sélectionnée. Les résultats ne décrivent donc pas nécessairement l'ensemble des musées français.
+- Les résultats changent selon la période et les régions sélectionnées.
+- Les données décrivent des évolutions et des différences, mais ne permettent pas à elles seules d'en établir les causes.
+- Les comparaisons régionales peuvent être sensibles au nombre de musées suivis et à la situation de quelques grands établissements.
+- Les profils de gratuité sont construits à partir des entrées payantes et gratuites renseignées ; ils ne démontrent pas un effet causal de la politique tarifaire.
+- Les lignes dont le total est nul sont exclues des calculs principaux. Leur présence ne permet pas, à elle seule, de conclure à une fermeture ou à une absence de déclaration.
+- En cas de conflit pour un même musée et une même année, la conservation de la valeur totale la plus élevée est une règle de traitement appliquée au projet ; elle ne garantit pas que cette déclaration soit nécessairement la plus exacte.
 
 ## Limites
 
