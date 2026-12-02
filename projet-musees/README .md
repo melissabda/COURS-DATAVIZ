@@ -192,8 +192,8 @@ projet-musees/
 ├── app.R
 ├── ENTREES_ET_CATEGORIES_DE_PUBLIC.csv
 ├── README.md
-└── analyse/
-    └── PARTIE1_regles_17_a_25.md
+└── PARTIE1_regles_17_a_25.md
+  
 ```
 
 
