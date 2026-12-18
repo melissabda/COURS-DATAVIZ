@@ -25,7 +25,7 @@ Avec les émissions totales, la Chine est très loin devant : environ 12 400 mil
 
 ### Graphique B : émissions par habitant
 
-![Graphique B : émissions par habitant en 2024](images/B_par_habitant.png)
+![Graphique B : émissions par habitant en 2024](<B_par_habitant (1).png>)
 
 Avec les mêmes données divisées par la population, le classement change. Le Qatar est en tête avec environ 33 tonnes par habitant, devant Bahreïn et le Koweït : six des dix premiers sont des pays du Golfe. La Chine n'est plus que 20ᵉ sur 159 (8,7 t), les États-Unis sont 9ᵉ (14,2 t) et l'Inde 88ᵉ (2,2 t).
 
@@ -35,13 +35,13 @@ Les deux graphiques utilisent les mêmes données mais ne donnent pas la même r
 
 ### L'échelle
 
-![Graphique C : axe tronqué contre axe complet](images/C_axe_tronque.png)
+![Graphique C : axe tronqué contre axe complet](<C_axe_tronque (1).png>)
 
 Ce graphique montre les quatre premiers pays du graphique A deux fois : à gauche l'axe démarre à 1 500, à droite il démarre à 0. Les valeurs sont les mêmes, mais sur l'axe tronqué la barre de l'Inde paraît 5,8 fois plus haute que celle de la Russie, alors que l'écart réel est de 1,8 fois. Couper l'axe exagère les écarts.
 
 ### La période
 
-![Graphique D : émissions cumulées depuis 1850](images/D_cumul_1850.png)
+![Graphique D : émissions cumulées depuis 1850](<D_cumul_1850 (1).png>)
 
 On garde les émissions totales, mais on les additionne depuis 1850 au lieu de regarder seulement 2024. Les États-Unis passent en tête avec environ 434 milliards de tonnes (23,6 % du total mondial cumulé) contre 286 pour la Chine (15,5 %). L'Allemagne, le Royaume-Uni et la France entrent dans le classement, et l'Inde n'est que 7ᵉ. Comme le réchauffement dépend du CO₂ accumulé dans l'atmosphère, la période choisie change la part de responsabilité de chaque pays.
 
@@ -66,7 +66,7 @@ On garde les émissions totales, mais on les additionne depuis 1850 au lieu de r
 
 ## Étape 4 : version améliorée
 
-![Version améliorée](images/F_version_amelioree.png)
+![Version améliorée](<F_version_amelioree (1).png>)
 
 Ce graphique remplace les quatre précédents. On garde les 10 plus gros émetteurs de 2024 et on affiche côte à côte trois indicateurs : la part des émissions mondiales en 2024, les tonnes par habitant et la part des émissions cumulées depuis 1850.
 
